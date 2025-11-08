@@ -8,24 +8,33 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            primary: '#46B47F',
-            'background-light': '#f5f6f8',
-            'background-dark': '#0f1623',
+            primary: '#1973f0',
+            'background-light': '#f6f7f8',
+            'background-dark': '#101822',
+            'surface-light': '#ffffff',
+            'surface-dark': '#1a2431',
+            'text-light': '#0d131c',
+            'text-dark': '#f6f7f8',
+            'subtle-text-light': '#4b6c9b',
+            'subtle-text-dark': '#a0aec0',
+            'border-light': '#e7ecf3',
+            'border-dark': '#313b49',
           },
           fontFamily: {
-            display: ['Space Grotesk'],
+            display: ['Plus Jakarta Sans', 'Noto Sans', 'sans-serif'],
           },
           borderRadius: {
-            DEFAULT: '0.5rem',
-            lg: '1rem',
-            xl: '1.5rem',
+            DEFAULT: '0.25rem',
+            lg: '0.5rem',
+            xl: '0.75rem',
             full: '9999px',
           },
         },
@@ -34,8 +43,15 @@
   </script>
   <style>
     @import 'src/styles/global.css';
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+    }
+    .material-symbols-outlined.fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
     body {
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
   </style>
 </head>
