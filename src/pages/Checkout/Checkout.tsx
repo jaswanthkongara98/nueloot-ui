@@ -1,23 +1,12 @@
 import { FC } from 'react';
+import { Header } from '../../components/Header';
+import { Footer } from '../../components/Footer';
 
 export const Checkout: FC = () => {
   return (
     <div className="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
       <div className="layout-container flex h-full grow flex-col">
-        <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 px-4 sm:px-8 md:px-16 lg:px-24 py-4">
-          <div className="flex items-center gap-4 text-gray-900 dark:text-white">
-            <div className="size-6 text-primary">
-              <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.5 14.5L6 12l1.41-1.41L10.5 14.67l6.09-6.09L18 10l-7.5 7.5z"></path>
-              </svg>
-            </div>
-            <h2 className="text-xl font-bold tracking-tight">T-Shirt Co.</h2>
-          </div>
-          <div className="flex items-center justify-center gap-2 text-sm font-bold leading-normal tracking-wide text-gray-600 dark:text-gray-300">
-            <span className="material-symbols-outlined text-base">lock</span>
-            <span>Secure Checkout</span>
-          </div>
-        </header>
+        <Header />
 
         <main className="px-4 sm:px-8 md:px-16 lg:px-24 py-10 flex-1">
           <div className="max-w-7xl mx-auto">
@@ -180,16 +169,7 @@ export const Checkout: FC = () => {
           </div>
         </main>
 
-        <footer className="w-full border-t border-gray-200 dark:border-gray-800 mt-12 py-8 px-4 sm:px-8 md:px-16 lg:px-24">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-            <p>© 2024 T-Shirt Co. All rights reserved.</p>
-            <div className="flex gap-4">
-              <a className="hover:text-primary" href="#">Privacy Policy</a>
-              <a className="hover:text-primary" href="#">Terms of Service</a>
-              <a className="hover:text-primary" href="#">Returns</a>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </div>
   );

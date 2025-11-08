@@ -1,4 +1,5 @@
 import { FC } from 'react';
+import { Link } from 'react-router-dom';
 
 export const Profile: FC = () => {
   return (
@@ -16,30 +17,30 @@ export const Profile: FC = () => {
             </div>
 
             <div className="flex flex-col gap-2 mt-8">
-              <a className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+              <Link to="/profile" className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                 <span className="material-symbols-outlined text-xl">person</span>
                 <p className="text-sm font-medium leading-normal">Edit Profile</p>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+              </Link>
+              <Link to="/profile" className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                 <span className="material-symbols-outlined text-xl">home</span>
                 <p className="text-sm font-medium leading-normal">Manage Addresses</p>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary" href="#">
+              </Link>
+              <Link to="/profile" className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary">
                 <span className="material-symbols-outlined text-xl" style={{fontVariationSettings: "'FILL' 1"}}>receipt_long</span>
                 <p className="text-sm font-medium leading-normal">Order History</p>
-              </a>
-              <a className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+              </Link>
+              <Link to="/profile" className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                 <span className="material-symbols-outlined text-xl">favorite</span>
                 <p className="text-sm font-medium leading-normal">Wishlist</p>
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="mt-auto">
-            <a className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" href="#">
+            <Link to="/" className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
               <span className="material-symbols-outlined text-xl">logout</span>
               <p className="text-sm font-medium leading-normal">Logout</p>
-            </a>
+            </Link>
           </div>
         </div>
       </aside>
@@ -78,7 +79,7 @@ export const Profile: FC = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$74.98</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80" href="#">View Details</a>
+                        <Link to="/product/1" className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80">View Details</Link>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50/50 dark:hover:bg-gray-900/20">
@@ -89,7 +90,7 @@ export const Profile: FC = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$37.49</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80" href="#">View Details</a>
+                        <Link to="/product/1" className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80">View Details</Link>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50/50 dark:hover:bg-gray-900/20">
@@ -100,7 +101,7 @@ export const Profile: FC = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$112.47</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80" href="#">View Details</a>
+                        <Link to="/product/1" className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80">View Details</Link>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50/50 dark:hover:bg-gray-900/20">
@@ -111,7 +112,7 @@ export const Profile: FC = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$74.98</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80" href="#">View Details</a>
+                        <Link to="/product/1" className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80">View Details</Link>
                       </td>
                     </tr>
                     <tr className="hover:bg-gray-50/50 dark:hover:bg-gray-900/20">
@@ -122,7 +123,7 @@ export const Profile: FC = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">$99.00</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <a className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80" href="#">View Details</a>
+                        <Link to="/product/1" className="text-primary hover:text-primary/80 dark:text-primary dark:hover:text-primary/80">View Details</Link>
                       </td>
                     </tr>
                   </tbody>

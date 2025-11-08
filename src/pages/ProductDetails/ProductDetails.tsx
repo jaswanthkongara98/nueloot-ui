@@ -1,45 +1,19 @@
 import { FC } from 'react';
+import { Link } from 'react-router-dom';
+import { Header } from '../../components/Header';
 
 export const ProductDetails: FC = () => {
   return (
     <div className="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
       <div className="layout-container flex h-full grow flex-col">
-        <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 px-4 sm:px-6 lg:px-10 py-3 bg-background-light dark:bg-background-dark/80 backdrop-blur-sm sticky top-0 z-10">
-          <div className="flex items-center gap-8">
-            <div className="flex items-center gap-3 text-slate-900 dark:text-white">
-              <div className="size-6 text-primary">
-                <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z" fill="currentColor"></path>
-                </svg>
-              </div>
-              <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">T-Shirt Co.</h2>
-            </div>
-            <nav className="hidden md:flex items-center gap-8">
-              <a className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="#">New Arrivals</a>
-              <a className="text-slate-900 dark:text-white text-sm font-bold leading-normal" href="#">T-Shirts</a>
-              <a className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="#">Collections</a>
-              <a className="text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="#">Sale</a>
-            </nav>
-          </div>
-          <div className="flex flex-1 justify-end items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2">
-              <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-200/50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
-                <span className="material-symbols-outlined">favorite</span>
-              </button>
-              <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-slate-200/50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
-                <span className="material-symbols-outlined">shopping_bag</span>
-              </button>
-            </div>
-            <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Avatar of a smiling person" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQRur1Tscel5AHubDyKGZGEoi3qHb7vG9ryNDn7uKcLU9CM_wDaGJ4sLtZwtMX-GH0mKw7Ggfo277eKoKF57OGtTZ3lKeivw0Ej2rK5SsdoZuSrMOQsng0FLm1M7ZFGiPgspnkbFuUEgzDwIJYQw3_qng1fZN6yqVl3gcvstVaSXsc3idYZJIru7uIy_p7vyzJDBuG1yMb168ZmqFr9LWyjUeJV1-GFjZZvdNolLEhHBGo7QwQJ815RW16QYdEIrMVEHSLHpcXC2By")'}}></div>
-          </div>
-        </header>
+        <Header />
 
         <main className="flex flex-1 justify-center py-8 px-4 sm:px-6 lg:px-8">
           <div className="layout-content-container flex flex-col w-full max-w-7xl flex-1 gap-8">
             <div className="flex flex-wrap gap-2 px-4">
-              <a className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary" href="#">Home</a>
+              <Link to="/" className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary">Home</Link>
               <span className="text-slate-400 dark:text-slate-500 text-sm font-medium leading-normal">/</span>
-              <a className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary" href="#">T-Shirts</a>
+              <Link to="/products" className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal hover:text-primary">T-Shirts</Link>
               <span className="text-slate-400 dark:text-slate-500 text-sm font-medium leading-normal">/</span>
               <span className="text-slate-900 dark:text-white text-sm font-medium leading-normal">The Essential Crew Neck</span>
             </div>
@@ -107,8 +81,8 @@ export const ProductDetails: FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-3 pt-4">
-                  <button className="w-full flex items-center justify-center rounded-lg h-12 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">Add to Cart</button>
-                  <button className="w-full flex items-center justify-center rounded-lg h-12 bg-primary/20 dark:bg-primary/30 text-primary dark:text-primary text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-primary/40">Buy Now</button>
+                  <Link to="/checkout" className="w-full flex items-center justify-center rounded-lg h-12 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">Add to Cart</Link>
+                  <Link to="/checkout" className="w-full flex items-center justify-center rounded-lg h-12 bg-primary/20 dark:bg-primary/30 text-primary dark:text-primary text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-primary/40">Buy Now</Link>
                 </div>
               </div>
             </div>
@@ -213,7 +187,7 @@ export const ProductDetails: FC = () => {
                   { name: 'The Long Sleeve Tee', price: '$45.00', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDiTiShRu_OtxTAiuVBw4gb_9paiYS7ct-erezZ8NW7xW3AnbnKOayH3dOIesXR13uGkSR9YKzvyj1ThrOHw82si0iyygvCjEG3bz_iR3jRdFCoGuDpXo6MPaDXk6_94A1iOjuYr19t45vf6TpcQcXmUOASSys-1vJVk4xVwNAaYCMpmn0cWKhHBGngvt54Dk72MLo-AXLBoWsijzIvNhO-_mh99eBBX7jpHJUM7tKUy9WLrOaeE9ALgS22ceFq_iSkpFywWaG2lIDl' },
                   { name: 'The Vintage Wash Tee', price: '$42.00', image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA5odQQZunilR1DNcevS-IsrydRH9uGOd_3kTj0q2PMzRc8BvR4Bh1FhMFq3fZ5kyMsyIHcUcTjciAJD9qjZ0-mBroSX0CQ2A3IuVVr8dkGFgLTbIuwKyyDdCOtaNa-n0_w-uEv4MVm5Zsbw5wzhioQWZa-fMQ6qbLJqB_IIXrqVHxMwEG45jWuYCeKEEwiotWxwCGQ8VZfHss7YWWmqN8Uwvr729KzUqiu8VWbNIb7m831n6_fw5xUJ2mwHgVDNI23oWz4zrs92kSV' },
                 ].map((product, index) => (
-                  <div key={index} className="flex flex-col gap-3 group">
+                  <Link key={index} to={`/product/${index + 1}`} className="flex flex-col gap-3 group">
                     <div className="aspect-[4/5] bg-cover bg-center rounded-lg overflow-hidden relative">
                       <div className="w-full h-full bg-center bg-no-repeat bg-cover" style={{backgroundImage: `url("${product.image}")`}}></div>
                     </div>
@@ -221,7 +195,7 @@ export const ProductDetails: FC = () => {
                       <h3 className="text-base font-semibold text-slate-800 dark:text-slate-200 group-hover:text-primary">{product.name}</h3>
                       <p className="text-slate-500 dark:text-slate-400">{product.price}</p>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

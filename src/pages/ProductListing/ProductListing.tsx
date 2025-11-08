@@ -1,39 +1,13 @@
 import { FC } from 'react';
+import { Link } from 'react-router-dom';
+import { Header } from '../../components/Header';
+import { Footer } from '../../components/Footer';
 
 export const ProductListing: FC = () => {
   return (
     <div className="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
       <div className="layout-container flex h-full grow flex-col">
-        <header className="sticky top-0 z-50 bg-surface-light/80 dark:bg-surface-dark/80 backdrop-blur-sm border-b border-solid border-border-light dark:border-border-dark px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <div className="flex items-center justify-between h-16">
-              <div className="flex items-center gap-4">
-                <span className="material-symbols-outlined text-primary text-2xl">styler</span>
-                <h2 className="text-text-light dark:text-text-dark text-lg font-bold tracking-[-0.015em]">T-Shirt Co.</h2>
-              </div>
-              <nav className="hidden md:flex items-center gap-9">
-                <a className="text-text-light dark:text-text-dark text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Men</a>
-                <a className="text-text-light dark:text-text-dark text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Women</a>
-                <a className="text-text-light dark:text-text-dark text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">New Arrivals</a>
-                <a className="text-text-light dark:text-text-dark text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors" href="#">Collections</a>
-              </nav>
-              <div className="flex items-center gap-2">
-                <button className="flex items-center justify-center rounded-full h-10 w-10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <span className="material-symbols-outlined text-text-light dark:text-text-dark">search</span>
-                </button>
-                <button className="flex items-center justify-center rounded-full h-10 w-10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <span className="material-symbols-outlined text-text-light dark:text-text-dark">favorite</span>
-                </button>
-                <button className="flex items-center justify-center rounded-full h-10 w-10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <span className="material-symbols-outlined text-text-light dark:text-text-dark">shopping_bag</span>
-                </button>
-                <button className="flex items-center justify-center rounded-full h-10 w-10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-                  <span className="material-symbols-outlined text-text-light dark:text-text-dark">person</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
+        <Header />
 
         <main className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -135,10 +109,10 @@ export const ProductListing: FC = () => {
                   { name: 'Essential Pocket Tee', price: '$45.00', rating: 4.8, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDD4SZ071Jtl1OMx0NoEDKT5OuYOyQc64Lqci-8BjNitEiYBX5YwSoq1raceLQC0Iw5nQqzsD_htEp8TCBX2ZRYLD7TGhFFe02jOSxCgXpM4_al2bF200VOw0in8cqcgM_7YQn_CoFQW6zPj5fAMVGO_EC9ONoPZmWI_YGRRLB5aQeknkrY6xXeUUoRKnwiws6HRM3Q2hTPONA8Ze6hnEQT6Pz4o1HPEpFJISkS6MsWNBIzxE_D5okcgXUfODYRVT5ProTLJKA5fMe0', filled: false },
                   { name: 'Heavyweight Crew Neck', price: '$70.00', rating: 4.9, image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDNVHUouvszwNtuECgi63zH7LAb7tQ2zffTclafwHxYu0t0sKXzvXT2J9nGY2dixFDJVhxrGCa8slt4dkHloDYAymVX8OiwgA25kQiPWsGDd3PXR46uoFhLlwhyGlqZSxggg34uMZNb5cT856aODAl4RUs1JVP4_4Hh5Xd7uNM31QcXnmjywP1WXfH-LPW3XZ9raYjL-TOW6aSM0clDDrpQ5r5hWUo9cPxK5YjLxtZGVP6wO0Asx0bahIUyU4oMr1jatiS2wBlFsOuO', filled: false },
                 ].map((product, index) => (
-                  <div key={index} className="flex flex-col gap-3 group">
+                  <Link key={index} to={`/product/${index + 1}`} className="flex flex-col gap-3 group">
                     <div className="relative overflow-hidden rounded-xl">
                       <div className="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105" style={{backgroundImage: `url("${product.image}")`}}></div>
-                      <button className="absolute top-3 right-3 flex items-center justify-center h-8 w-8 rounded-full bg-white/50 dark:bg-black/50 backdrop-blur-sm text-text-light dark:text-text-dark opacity-0 group-hover:opacity-100 transition-opacity">
+                      <button className="absolute top-3 right-3 flex items-center justify-center h-8 w-8 rounded-full bg-white/50 dark:bg-black/50 backdrop-blur-sm text-text-light dark:text-text-dark opacity-0 group-hover:opacity-100 transition-opacity" onClick={(e) => { e.preventDefault(); }}>
                         <span className="material-symbols-outlined" style={{fontVariationSettings: product.filled ? "'FILL' 1" : "'FILL' 0"}}>favorite</span>
                       </button>
                     </div>
@@ -158,7 +132,7 @@ export const ProductListing: FC = () => {
                         <span className="text-subtle-text-light dark:text-subtle-text-dark text-xs ml-1">{product.rating}</span>
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
 
@@ -180,53 +154,7 @@ export const ProductListing: FC = () => {
           </div>
         </main>
 
-        <footer className="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark mt-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              <div>
-                <h4 className="font-bold mb-4 text-text-light dark:text-text-dark">Shop</h4>
-                <ul className="space-y-2">
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Men</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Women</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">New Arrivals</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-4 text-text-light dark:text-text-dark">Customer Service</h4>
-                <ul className="space-y-2">
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Contact Us</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Shipping & Returns</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">FAQ</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-4 text-text-light dark:text-text-dark">Company</h4>
-                <ul className="space-y-2">
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">About Us</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Careers</a></li>
-                  <li><a className="text-sm text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">Press</a></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold mb-4 text-text-light dark:text-text-dark">Follow Us</h4>
-                <div className="flex space-x-4">
-                  <a className="text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">
-                    <svg aria-hidden="true" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clipRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fillRule="evenodd"></path></svg>
-                  </a>
-                  <a className="text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">
-                    <svg aria-hidden="true" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
-                  </a>
-                  <a className="text-subtle-text-light dark:text-subtle-text-dark hover:text-primary dark:hover:text-primary" href="#">
-                    <svg aria-hidden="true" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clipRule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm-1.002 6.363a4.733 4.733 0 100 9.467 4.733 4.733 0 000-9.467zM12 15.65a3.65 3.65 0 110-7.3 3.65 3.65 0 010 7.3zm5.212-9.22a1.14 1.14 0 11-2.28 0 1.14 1.14 0 012.28 0z" fillRule="evenodd"></path></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="mt-8 border-t border-border-light dark:border-border-dark pt-8 text-center text-sm text-subtle-text-light dark:text-subtle-text-dark">
-              <p>© 2024 T-Shirt Co. All rights reserved.</p>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </div>
     </div>
   );
